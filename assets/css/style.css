@@ -753,6 +753,12 @@ body {
     border: 1px solid #ffcc02;
 }
 
+.publication-type.workshop {
+    background: #e0f2f1;
+    color: #00695c;
+    border: 1px solid #80cbc4;
+}
+
 .publication-type.thesis {
     background: #f3e5f5;
     color: #7b1fa2;
