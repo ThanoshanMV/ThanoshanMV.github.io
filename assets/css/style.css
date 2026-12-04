@@ -21,6 +21,7 @@
     /* Typography */
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-size-base: 1rem;
+    --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-lg: 1.125rem;
     --font-size-xl: 1.25rem;
@@ -37,6 +38,7 @@
     --spacing-2xl: 4rem;
     
     /* Shadows */
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -117,6 +119,17 @@ body {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    background: none;
+    border: none;
+    /* Bigger tap target without changing the navbar height */
+    padding: 4px;
+    margin: -4px;
+}
+
+.nav-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
 }
 
 .bar {
@@ -201,6 +214,10 @@ body {
     gap: var(--spacing-sm);
     flex-wrap: wrap;
     justify-content: center;
+}
+
+.hero-text .hero-cta {
+    justify-content: flex-start;
 }
 
 .btn {
@@ -1254,18 +1271,21 @@ textarea.form-control {
     .nav-menu {
         position: fixed;
         left: -100%;
-        top: 70px;
+        top: 64px;
         flex-direction: column;
         background-color: #ffffff;
         width: 100%;
         text-align: center;
-        transition: var(--transition-normal);
-        box-shadow: var(--shadow-lg);
+        transition: left 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        box-shadow: none;
+        visibility: hidden;
         padding: var(--spacing-md) 0;
     }
 
     .nav-menu.active {
         left: 0;
+        visibility: visible;
+        box-shadow: var(--shadow-lg);
     }
 
     .nav-toggle {
@@ -1277,11 +1297,11 @@ textarea.form-control {
     }
 
     .nav-toggle.active .bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
+        transform: translateY(9px) rotate(45deg);
     }
 
     .nav-toggle.active .bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+        transform: translateY(-9px) rotate(-45deg);
     }
 
     .hero-content {
@@ -1307,8 +1327,16 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 
-    .hero-cta {
+    .hero-cta,
+    .hero-text .hero-cta,
+    .hero-badges {
         justify-content: center;
+    }
+
+    /* Justified text leaves wide gaps in narrow columns */
+    .ieee-citation,
+    .publication-abstract {
+        text-align: left;
     }
 
     .btn {
@@ -1370,6 +1398,20 @@ textarea.form-control {
     }
 }
 
+/* Overview grid shows 2 columns here: let a lone last card span the row */
+@media (min-width: 769px) and (max-width: 1059px) {
+    .overview-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Recent work grid shows 2 columns here */
+@media (min-width: 769px) and (max-width: 1209px) {
+    .work-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 0 var(--spacing-xs);
@@ -1381,10 +1423,6 @@ textarea.form-control {
 
     .hero-text h1 {
         font-size: var(--font-size-2xl);
-    }
-
-    .hero-badges {
-        justify-content: center;
     }
 
     .profile-img {
